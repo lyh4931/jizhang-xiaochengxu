@@ -1,0 +1,19 @@
+# WorkBuddy 本地数据与应用内部文件
+.workbuddy/
+*.genie
+*.privacy.json
+
+# 微信开发者工具本地私有配置
+project.private.config.json
+
+# 真实账目数据与临时导出文件（含成员姓名和金额，禁止入库）
+*.csv
+
+# 预览图与系统文件
+category-icons-preview.png
+.DS_Store
+Thumbs.db
+*.log
+
+# 依赖缓存（miniprogram_npm 为小程序运行所需的 SDK 构建产物，保留）
+node_modules/

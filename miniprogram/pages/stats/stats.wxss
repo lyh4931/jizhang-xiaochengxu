@@ -1,0 +1,326 @@
+.page-head {
+    display: flex;
+    flex-direction: column;
+    padding: 4rpx 8rpx 18rpx;
+}
+
+.total-grid {
+    display: flex;
+    margin-top: 28rpx;
+}
+
+.total-cell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.total-label {
+    font-size: 24rpx;
+    color: #8A9099;
+}
+
+.total-value {
+    margin-top: 10rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+}
+
+.custom-range {
+    display: flex;
+    margin-top: 20rpx;
+}
+
+.custom-range picker {
+    flex: 1;
+}
+
+.range-item {
+    margin-right: 16rpx;
+    padding: 16rpx 12rpx;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    color: #646A73;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.dim-switch {
+    display: flex;
+    margin-top: 24rpx;
+    padding: 6rpx;
+    border-radius: 14rpx;
+    background: #F5F6F8;
+}
+
+.dim-item {
+    flex: 1;
+    padding: 16rpx 0;
+    border-radius: 10rpx;
+    color: #8A9099;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.dim-on {
+    background: #FFFFFF;
+    color: #E8663D;
+    font-weight: 600;
+}
+
+.sub-switch {
+    display: flex;
+    margin-top: 20rpx;
+}
+
+.level-switch {
+    margin-top: 14rpx;
+}
+
+.sub-switch picker {
+    flex: 1;
+}
+
+.sub-item {
+    flex: 1;
+    margin-right: 16rpx;
+    padding: 14rpx 0;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    color: #646A73;
+    font-size: 25rpx;
+    text-align: center;
+}
+
+.sub-on {
+    background: #FFF1EA;
+    color: #E8663D;
+}
+
+.stat-row {
+    padding: 24rpx 28rpx;
+}
+
+.stat-dot {
+    width: 20rpx;
+    height: 20rpx;
+    margin-right: 14rpx;
+    border-radius: 6rpx;
+}
+
+.stat-name {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.stat-line {
+    margin: 18rpx 0 16rpx;
+}
+
+.stat-primary {
+    font-size: 27rpx;
+}
+
+.stat-icon-box {
+    display: flex;
+    width: 44rpx;
+    height: 44rpx;
+    flex: 0 0 44rpx;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14rpx;
+    border-radius: 12rpx;
+}
+
+.stat-icon {
+    width: 30rpx;
+    height: 30rpx;
+}
+
+/* 三段时间范围：本月 / 本年 / 全部时间同屏显示，均可点开具体流水 */
+.period-list {
+    margin-top: 0;
+}
+
+.period-block {
+    padding: 20rpx 20rpx 14rpx;
+    border: 2rpx solid #F0F1F3;
+    border-radius: 16rpx;
+    margin-bottom: 16rpx;
+    background: #FAFBFC;
+}
+
+.period-block:last-child {
+    margin-bottom: 0;
+}
+
+.period-on {
+    border-color: #F3C3B0;
+    background: #FFF6F1;
+    box-shadow: inset 0 0 0 2rpx rgba(232, 102, 61, 0.16);
+}
+
+.period-name {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.period-totals {
+    margin-top: 14rpx;
+}
+
+.period-value {
+    margin-top: 6rpx;
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.period-tip {
+    display: block;
+    margin-top: 16rpx;
+    color: #8A9099;
+    font-size: 22rpx;
+}
+
+.period-more {
+    display: block;
+    margin-top: 14rpx;
+    color: #E8663D;
+    font-size: 23rpx;
+}
+
+/* 点时间范围后展开的具体流水：逐条可点进记一笔修改或删除 */
+.flow-card {
+    padding-bottom: 12rpx;
+}
+
+.flow-close {
+    padding: 6rpx 20rpx;
+    border-radius: 20rpx;
+    background: #F5F6F8;
+    color: #646A73;
+    font-size: 23rpx;
+}
+
+.flow-sub {
+    display: block;
+    margin: 8rpx 0 10rpx;
+    color: #8A9099;
+    font-size: 22rpx;
+}
+
+.flow-empty {
+    margin-top: 20rpx;
+    padding: 32rpx 16rpx;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    color: #8A9099;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.flow-row {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #F5F6F8;
+}
+
+.flow-dot {
+    display: flex;
+    width: 56rpx;
+    height: 56rpx;
+    flex: 0 0 56rpx;
+    align-items: center;
+    justify-content: center;
+    margin-right: 18rpx;
+    border-radius: 16rpx;
+    color: #FFFFFF;
+    font-size: 24rpx;
+}
+
+.flow-icon {
+    width: 34rpx;
+    height: 34rpx;
+}
+
+.flow-main {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.flow-note {
+    overflow: hidden;
+    font-size: 27rpx;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.flow-meta {
+    margin-top: 6rpx;
+    overflow: hidden;
+    color: #8A9099;
+    font-size: 21rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.flow-right {
+    display: flex;
+    min-width: 132rpx;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: 16rpx;
+}
+
+.flow-amount {
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.flow-hint {
+    margin-top: 6rpx;
+    color: #E8663D;
+    font-size: 21rpx;
+}
+
+.flow-hint-ro {
+    color: #8A9099;
+}
+
+.flow-more {
+    margin-top: 20rpx;
+    padding: 20rpx 0;
+    border-radius: 12rpx;
+    background: #FFF1EA;
+    color: #E8663D;
+    font-size: 25rpx;
+    text-align: center;
+}
+
+.flow-end {
+    display: block;
+    margin-top: 18rpx;
+    color: #8A9099;
+    font-size: 22rpx;
+    text-align: center;
+}
+
+/* 按分类的一级标签可点开其二级标签汇总 */
+.drill-back {
+    margin-bottom: 16rpx;
+    padding: 18rpx 24rpx;
+    border-radius: 12rpx;
+    background: #FFF1EA;
+    color: #E8663D;
+    font-size: 25rpx;
+    text-align: center;
+}
+
+.stat-row-tap:active {
+    background: #FAFBFC;
+}

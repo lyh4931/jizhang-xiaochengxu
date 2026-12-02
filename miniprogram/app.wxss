@@ -1,0 +1,321 @@
+/* 钱途何在 · 全局样式：所有页面共用同一套视觉与状态表达 */
+
+page {
+    min-height: 100%;
+    background: #F5F6F8;
+    color: #1F2329;
+    font-size: 28rpx;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+button::after {
+    border: none;
+}
+
+.yjz-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 24rpx 24rpx 160rpx;
+}
+
+.yjz-card {
+    box-sizing: border-box;
+    margin-bottom: 24rpx;
+    padding: 28rpx;
+    border-radius: 20rpx;
+    background: #FFFFFF;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
+}
+
+.yjz-row {
+    display: flex;
+    align-items: center;
+}
+
+.yjz-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.yjz-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1F2329;
+}
+
+.yjz-sub {
+    font-size: 24rpx;
+    color: #8A9099;
+}
+
+.yjz-muted {
+    color: #8A9099;
+}
+
+.yjz-strong {
+    font-weight: 600;
+}
+
+/* 收支语义色：收入红、支出绿（记录金额不使用正负号，仅靠颜色区分） */
+.yjz-in {
+    color: #E23D34;
+}
+
+.yjz-out {
+    color: #2E9E6B;
+}
+
+/* 非收支语义色：成功 / 异常、结余为正 / 为负，不随收支语义联动 */
+.yjz-ok {
+    color: #2E9E6B;
+}
+
+.yjz-bad {
+    color: #E23D34;
+}
+
+.yjz-divider {
+    height: 2rpx;
+    margin: 20rpx 0;
+    background: #F0F1F3;
+}
+
+.yjz-btn {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 20rpx 24rpx;
+    border: none;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.yjz-btn-primary {
+    background: #E8663D;
+    color: #FFFFFF;
+}
+
+.yjz-btn-ghost {
+    background: #F2F3F5;
+    color: #1F2329;
+}
+
+.yjz-btn-plain {
+    background: #FFFFFF;
+    border: 2rpx solid #F3C3B0;
+    color: #E8663D;
+}
+
+.yjz-btn[disabled] {
+    opacity: 0.55;
+}
+
+.yjz-state {
+    display: flex;
+    min-height: 280rpx;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.yjz-state-icon {
+    font-size: 56rpx;
+    color: #C8CDD4;
+}
+
+.yjz-state-title {
+    margin-top: 16rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.yjz-state-desc {
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #8A9099;
+}
+
+.yjz-state .yjz-btn {
+    width: 260rpx;
+    margin-top: 28rpx;
+}
+
+.yjz-fab {
+    position: fixed;
+    right: 36rpx;
+    bottom: 36rpx;
+    z-index: 20;
+    padding: 22rpx 38rpx;
+    border-radius: 999rpx;
+    background: #E8663D;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 600;
+    box-shadow: 0 8rpx 24rpx rgba(232, 102, 61, 0.32);
+}
+
+/* 品牌黄顶部区：与底部中央「记一笔」圆按钮呼应，深色文字保证可读性 */
+.yjz-hero {
+    box-sizing: border-box;
+    margin: -24rpx -24rpx 24rpx;
+    padding: 28rpx 32rpx 34rpx;
+    border-radius: 0 0 30rpx 30rpx;
+    background: linear-gradient(180deg, #FFC933 0%, #FFD75C 100%);
+    color: #1F2329;
+}
+
+.yjz-hero-name {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+}
+
+.yjz-hero-sub {
+    display: block;
+    margin-top: 8rpx;
+    color: rgba(31, 35, 41, 0.62);
+    font-size: 23rpx;
+}
+
+.yjz-hero-meta {
+    margin-top: 20rpx;
+    color: rgba(31, 35, 41, 0.7);
+    font-size: 23rpx;
+}
+
+/* 品牌区内的月份切换与收支总览（流水、账单两页共用） */
+.hero-month {
+    display: flex;
+    align-items: center;
+    margin-top: 24rpx;
+}
+
+.month-arrow {
+    width: 60rpx;
+    color: rgba(31, 35, 41, 0.7);
+    font-size: 44rpx;
+    line-height: 1;
+}
+
+.month-label {
+    min-width: 180rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.hero-totals {
+    display: flex;
+    margin-top: 24rpx;
+}
+
+.hero-cell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.hero-label {
+    color: rgba(31, 35, 41, 0.65);
+    font-size: 23rpx;
+}
+
+.hero-value {
+    margin-top: 8rpx;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.yjz-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8rpx 4rpx 16rpx;
+}
+
+.yjz-badge {
+    padding: 8rpx 16rpx;
+    border-radius: 999rpx;
+    background: #FFF1EA;
+    color: #E8663D;
+    font-size: 23rpx;
+}
+
+.yjz-chip {
+    display: inline-block;
+    margin: 0 16rpx 16rpx 0;
+    padding: 12rpx 24rpx;
+    border-radius: 999rpx;
+    background: #F2F3F5;
+    color: #646A73;
+    font-size: 26rpx;
+}
+
+.yjz-chip-on {
+    background: #E8663D;
+    color: #FFFFFF;
+}
+
+.yjz-label {
+    margin-bottom: 12rpx;
+    font-size: 26rpx;
+    color: #646A73;
+}
+
+.yjz-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 76rpx;
+    padding: 16rpx 20rpx;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    font-size: 28rpx;
+}
+
+.yjz-field {
+    margin-bottom: 26rpx;
+}
+
+.yjz-bar-track {
+    height: 14rpx;
+    overflow: hidden;
+    border-radius: 999rpx;
+    background: #F0F1F3;
+}
+
+.yjz-bar-fill {
+    height: 14rpx;
+    border-radius: 999rpx;
+}
+
+.yjz-mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48rpx;
+    background: rgba(0, 0, 0, 0.42);
+}
+
+.yjz-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 36rpx;
+    border-radius: 24rpx;
+    background: #FFFFFF;
+}

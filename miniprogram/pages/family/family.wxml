@@ -1,0 +1,131 @@
+<view class="yjz-page">
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取家庭信息</text>
+    </view>
+
+    <block wx:else>
+        <view wx:if="{{viewState === 'error'}}" class="yjz-card yjz-state">
+            <text class="yjz-state-icon">!</text>
+            <text class="yjz-state-title">{{needSignIn ? '需要登录' : '加载失败'}}</text>
+            <text class="yjz-state-desc">{{errorText}}</text>
+            <text wx:if="{{loginError}}" class="yjz-state-desc">{{loginError}}</text>
+            <button wx:if="{{needSignIn}}" class="yjz-btn yjz-btn-primary" bindtap="onSignIn">微信一键登录</button>
+            <button class="yjz-btn yjz-btn-plain" bindtap="load">重新加载</button>
+            <button class="yjz-btn yjz-btn-ghost" bindtap="onUseLocal">仅用本机账本</button>
+        </view>
+
+        <view wx:elif="{{viewState === 'joining'}}" class="yjz-card yjz-state">
+            <text class="yjz-state-icon">＋</text>
+            <text class="yjz-state-title">尚未加入账本</text>
+            <text class="yjz-state-desc">{{errorText}}</text>
+            <text wx:if="{{isShared}}" class="yjz-state-desc">加入已有家庭，请输入家人分享的家庭码；只有点「创建家庭」才会生成新的家庭码。</text>
+            <text wx:else class="yjz-state-desc">本机账本只保存在这台设备，点「创建家庭」才会生成家庭码；想与家人共享请启用云端共享。</text>
+            <button wx:if="{{isShared}}" class="yjz-btn yjz-btn-plain" bindtap="openJoin">申请加入家人的账本</button>
+            <button class="yjz-btn yjz-btn-primary" bindtap="onCreateFamily">创建家庭</button>
+        </view>
+
+        <block wx:else>
+            <view class="yjz-card">
+                <view class="yjz-between">
+                    <view class="family-head">
+                        <text class="yjz-title">{{familyName}}</text>
+                        <text class="yjz-sub block-sub">当前模式：{{modeLabel}}</text>
+                    </view>
+                    <view class="yjz-badge" bindtap="openRenameFamily">改名</view>
+                </view>
+                <view class="yjz-divider"></view>
+                <view class="yjz-between">
+                    <view>
+                        <text class="yjz-label">家庭码</text>
+                        <text class="code-text">{{inviteCode}}</text>
+                    </view>
+                    <button class="mini-btn" size="mini" bindtap="onCopyCode">复制</button>
+                </view>
+                <text wx:if="{{isShared}}" class="hint block-sub">云端共享：把上方 6 位数字家庭码告诉家人，对方提交申请并由你同意后即可共用一本账。</text>
+                <text wx:else class="hint block-sub">本机账本：数据只保存在这台设备，不会与家人共享。</text>
+            </view>
+
+            <view class="yjz-section-head">
+                <text class="yjz-title">家庭成员（{{members.length}}）</text>
+                <view class="yjz-badge" bindtap="openAdd">＋ 添加</view>
+            </view>
+
+            <view wx:for="{{members}}" wx:key="id" class="yjz-card member-card">
+                <view class="yjz-row">
+                    <view class="avatar" style="background: {{item.color}}">{{item.initial}}</view>
+                    <view class="member-main">
+                        <view class="yjz-row">
+                            <text class="member-name">{{item.name}}</text>
+                            <text wx:if="{{item.isMe}}" class="me-tag">我</text>
+                        </view>
+                        <text class="yjz-sub">{{item.roleLabel}} · {{item.countText}}</text>
+                    </view>
+                </view>
+                <view class="member-actions">
+                    <text class="action-link" data-id="{{item.id}}" data-name="{{item.name}}" catchtap="openRename">改名</text>
+                    <text wx:if="{{item.canRemove}}" class="action-link action-danger" data-id="{{item.id}}" catchtap="onRemoveMember">移除</text>
+                </view>
+            </view>
+
+            <view class="yjz-card">
+                <button class="yjz-btn yjz-btn-plain" bindtap="openJoin">申请加入家人的账本</button>
+                <button class="yjz-btn yjz-btn-ghost" bindtap="onToggleMode">{{isShared ? '切换为本机账本' : '启用云端共享'}}</button>
+                <button wx:if="{{isShared}}" class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onLeaveFamily">退出 / 删除当前账本</button>
+                <text class="hint block-sub">每个微信账号对应一位成员，「记一笔」自动记录为本人。成员只能修改 / 删除自己记录的账目，家庭创建者可以管理全部账目。加入申请通过后会自动加入该账本。</text>
+            </view>
+        </block>
+
+        <view wx:if="{{application}}" class="yjz-card apply-card">
+            <view class="yjz-between">
+                <text class="yjz-title">我的加入申请</text>
+                <text class="apply-status">{{application.statusText}}</text>
+            </view>
+            <view class="yjz-divider"></view>
+            <text class="yjz-sub">家庭码 {{application.code}} · 我的称呼 {{application.name}}</text>
+            <text wx:if="{{application.errorText}}" class="apply-error">{{application.errorText}}</text>
+            <view class="apply-actions">
+                <text class="action-link" bindtap="onRefreshApplication">刷新状态</text>
+                <text wx:if="{{application.needSwitch}}" class="action-link" bindtap="onConfirmSwitchApplication">确认切换账本</text>
+                <text class="action-link action-danger" bindtap="onCancelApplication">撤销申请</text>
+            </view>
+            <text class="hint block-sub">创建者同意后，下次打开小程序或点「刷新状态」即会自动加入。</text>
+        </view>
+
+        <view wx:if="{{isOwner && viewState === 'ready'}}" class="yjz-card request-card">
+            <view class="yjz-section-head">
+                <text class="yjz-title">加入申请（{{pendingCount}}）</text>
+            </view>
+            <view wx:for="{{joinRequests}}" wx:key="id" class="request-row">
+                <view class="request-main">
+                    <text class="request-name">{{item.name}}</text>
+                    <text class="yjz-sub">申请加入本账本 · {{item.timeText}}</text>
+                </view>
+                <view class="request-actions">
+                    <text class="action-link" data-id="{{item.id}}" catchtap="onApproveJoin">同意</text>
+                    <text class="action-link action-danger" data-id="{{item.id}}" catchtap="onRejectJoin">拒绝</text>
+                </view>
+            </view>
+            <text wx:if="{{pendingCount === 0}}" class="hint block-sub">暂无待处理的申请。家人提交申请后，只有你这个创建者能同意或拒绝。</text>
+        </view>
+    </block>
+
+    <view wx:if="{{showDialog}}" class="yjz-mask" bindtap="onDialogCancel">
+        <view class="yjz-dialog" catchtap="noop">
+            <text class="yjz-title">{{dialogTitle}}</text>
+            <view wx:if="{{dialogType === 'join'}}" class="yjz-field dialog-field">
+                <text class="yjz-label">家庭码（{{inviteCodeLength}} 位数字）</text>
+                <input class="yjz-input" type="number" maxlength="6" value="{{dialogCode}}" placeholder="请输入家人分享的家庭码" bindinput="onDialogCodeInput" />
+            </view>
+            <view class="yjz-field dialog-field">
+                <text class="yjz-label">{{dialogValueLabel}}</text>
+                <input class="yjz-input" value="{{dialogValue}}" placeholder="{{dialogPlaceholder}}" bindinput="onDialogInput" />
+            </view>
+            <text wx:if="{{dialogHint}}" class="yjz-sub dialog-hint">{{dialogHint}}</text>
+            <view class="dialog-actions">
+                <button class="yjz-btn yjz-btn-ghost" bindtap="onDialogCancel">取消</button>
+                <button class="yjz-btn yjz-btn-primary" bindtap="onDialogConfirm">确定</button>
+            </view>
+        </view>
+    </view>
+</view>

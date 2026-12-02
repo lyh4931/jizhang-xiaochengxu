@@ -1,0 +1,83 @@
+<view class="yjz-page">
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取账本信息</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '账本加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view class="page-head">
+            <text class="page-title">{{pageTitle}}</text>
+            <text class="yjz-sub">{{appName}} · {{slogan}}</text>
+        </view>
+
+        <view class="yjz-card account-card">
+            <view class="yjz-row">
+                <view class="account-avatar">{{familyName ? '家' : '账'}}</view>
+                <view class="account-main">
+                    <text class="account-name">{{familyName || '未命名家庭'}}</text>
+                    <text class="yjz-sub">{{modeLabel}} · 当前记录成员 {{currentMemberName}}</text>
+                </view>
+                <view class="yjz-badge">{{isShared ? '云端共享' : '本机账本'}}</view>
+            </view>
+            <view class="yjz-divider"></view>
+            <view class="stat-grid">
+                <view class="stat-cell">
+                    <text class="stat-label">家庭成员</text>
+                    <text class="stat-value">{{memberCount}}</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-label">累计账目</text>
+                    <text class="stat-value">{{recordCount}}</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-label">本月支出</text>
+                    <text class="stat-value yjz-out">{{monthExpenseText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view wx:for="{{groups}}" wx:for-item="group" wx:key="title" class="menu-group">
+            <text class="group-title">{{group.title}}</text>
+            <view class="yjz-card menu-card">
+                <view wx:for="{{group.items}}" wx:for-item="item" wx:key="key" class="menu-row" data-path="{{item.path}}" bindtap="onMenuTap">
+                    <view class="menu-icon" style="background: #FFF1EA; color: #E8663D;">{{item.icon}}</view>
+                    <view class="menu-main">
+                        <text class="menu-title">{{item.title}}</text>
+                        <text class="yjz-sub">{{item.desc}}</text>
+                    </view>
+                    <text wx:if="{{item.badge}}" class="menu-badge">{{item.badge}}</text>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="menu-group">
+            <text class="group-title">其他</text>
+            <view class="yjz-card">
+                <view class="menu-row" bindtap="onClearRecents">
+                    <view class="menu-icon neutral">捷</view>
+                    <view class="menu-main">
+                        <text class="menu-title">清空常用分类</text>
+                        <text class="yjz-sub">本机已记录 {{recentCount}} 个快捷分类</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="yjz-card about-card">
+            <text class="yjz-title">关于 {{appName}}</text>
+            <text class="about-line">CSV 表头固定为：{{headerText}}</text>
+            <text class="about-line">分类支持一级 / 二级两级标签，账本与导出文件分别用「一级分类」「二级分类」两列保存。</text>
+            <text class="about-line">{{isShared ? '当前为云端共享账本，家人可跨设备共同记录。' : '当前为本机账本，数据仅保存在此设备。'}}</text>
+        </view>
+    </block>
+</view>

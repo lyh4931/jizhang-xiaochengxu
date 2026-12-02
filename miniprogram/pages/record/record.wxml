@@ -1,0 +1,122 @@
+<view class="yjz-page record-page">
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在准备记账表单</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view wx:if="{{readOnly}}" class="yjz-card readonly-card">
+            <text class="yjz-title">仅可查看</text>
+            <text class="readonly-hint">{{readOnlyHint}}</text>
+        </view>
+
+        <view class="yjz-card form-card {{readOnly ? 'readonly-form' : ''}}">
+            <view class="type-switch">
+                <view wx:for="{{typeItems}}" wx:key="key" class="type-item {{item.on ? 'type-on' : ''}}" data-key="{{item.key}}" bindtap="onTypeTap">{{item.label}}</view>
+            </view>
+            <view class="yjz-between">
+                <text class="yjz-title">分类</text>
+                <text class="yjz-sub">{{categoryPathText || '未选择'}}</text>
+            </view>
+            <scroll-view class="primary-tabs" scroll-x="true">
+                <view wx:for="{{primaryTabs}}" wx:key="key" class="primary-tab {{item.on ? 'primary-tab-on' : ''}}" data-key="{{item.key}}" bindtap="onPrimaryTap">{{item.name}}</view>
+            </scroll-view>
+            <view class="cat-grid">
+                <view wx:for="{{categoryItems}}" wx:key="key" class="cat-item {{item.on ? 'cat-on' : ''}} {{item.isPrimary ? 'cat-primary' : ''}}" data-name="{{item.name}}" bindtap="onCategoryTap">
+                    <view class="cat-dot" style="background: {{item.color}};">
+                        <image wx:if="{{item.icon}}" class="cat-icon" src="{{item.icon}}" mode="aspectFit"></image>
+                        <text wx:else class="cat-glyph">{{item.glyph}}</text>
+                    </view>
+                    <text class="cat-name">{{item.name}}</text>
+                    <text wx:if="{{item.isPrimary}}" class="cat-level">一级</text>
+                </view>
+            </view>
+            <text class="hint">先选一级标签，再点二级标签；也可直接记入一级标签。</text>
+        </view>
+
+        <view wx:if="{{editId}}" class="yjz-card">
+            <button class="yjz-btn yjz-btn-plain" bindtap="onCopyRecord">复制为新账目</button>
+            <button wx:if="{{!readOnly}}" class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onDelete">删除这条账目</button>
+        </view>
+
+        <!-- 底部固定区：金额实时结果 + 备注/日期工具条 + 数字键盘，页面滚动时保持不动 -->
+        <view class="dock">
+            <block wx:if="{{readOnly}}">
+                <view class="readonly-dock">
+                    <text class="readonly-dock-text">只有记录本人或家庭创建者可以修改 / 删除这条账目</text>
+                    <button class="yjz-btn yjz-btn-plain" bindtap="onBack">返回</button>
+                </view>
+            </block>
+            <block wx:else>
+                <view wx:if="{{noteOpen}}" class="dock-panel">
+                    <view class="panel-head">
+                        <text class="panel-title">备注</text>
+                        <text class="panel-close" bindtap="onToggleNote">收起</text>
+                    </view>
+                    <view class="quick-notes">
+                        <view wx:for="{{quickNotes}}" wx:key="name" class="note-chip" data-name="{{item.name}}" bindtap="onQuickNoteTap">{{item.name}}</view>
+                    </view>
+                    <textarea class="note-input" fixed="true" cursor-spacing="20" show-confirm-bar="{{false}}" value="{{note}}" maxlength="{{noteMaxLength}}" placeholder="写点什么，方便日后查找" bindinput="onNoteInput"></textarea>
+                    <text class="yjz-sub">{{noteLength}}/{{noteMaxLength}}</text>
+                </view>
+
+                <view wx:if="{{dateOpen}}" class="dock-panel">
+                    <view class="panel-head">
+                        <text class="panel-title">日期</text>
+                        <text class="panel-close" bindtap="onToggleDate">收起</text>
+                    </view>
+                    <view class="yjz-row">
+                        <view class="day-chip {{dateIsToday ? 'day-on' : ''}}" data-delta="0" bindtap="onDateShortcut">今天</view>
+                        <view class="day-chip {{dateIsYesterday ? 'day-on' : ''}}" data-delta="-1" bindtap="onDateShortcut">昨天</view>
+                        <picker class="date-picker" mode="date" value="{{date}}" bindchange="onDateChange">
+                            <view class="yjz-input">{{date}}</view>
+                        </picker>
+                    </view>
+                </view>
+
+                <view wx:if="{{errorText}}" class="dock-error">{{errorText}}</view>
+
+                <view class="dock-amount" bindlongpress="onAmountLongPress">
+                    <view class="amount-main">
+                        <text class="amount-cur">¥</text>
+                        <text class="amount-value">{{amountDisplay}}</text>
+                    </view>
+                    <view class="amount-side">
+                        <text wx:if="{{amountExprText}}" class="amount-expr">{{amountExprText}}</text>
+                        <view class="backspace" data-k="backspace" bindtap="onKeyTap">⌫</view>
+                    </view>
+                </view>
+
+                <view class="dock-tools">
+                    <view class="tool tool-note {{note ? 'tool-on' : ''}}" bindtap="onToggleNote">
+                        <text class="tool-icon">✎</text>
+                        <text class="tool-text">{{noteSummary || '备注'}}</text>
+                    </view>
+                    <view class="tool tool-date {{dateOpen ? 'tool-on' : ''}}" bindtap="onToggleDate">
+                        <text class="tool-text">日期 {{dateLabel}}</text>
+                    </view>
+                </view>
+
+                <view class="keypad">
+                    <view class="keypad-main">
+                        <view wx:for="{{keypadMain}}" wx:key="k" class="key {{item.op ? 'key-op' : ''}} {{item.fn ? 'key-fn' : ''}}" data-k="{{item.k}}" bindtap="onKeyTap">{{item.t}}</view>
+                    </view>
+                    <view class="keypad-side">
+                        <view wx:for="{{keypadSide}}" wx:key="k" class="key {{item.op ? 'key-op' : ''}} {{item.primary ? 'key-save' : 'key-side-op'}}" data-k="{{item.k}}" bindtap="onKeyTap">
+                            <block wx:if="{{item.primary}}"><text>保</text><text>存</text></block>
+                            <block wx:else>{{item.t}}</block>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </block>
+</view>

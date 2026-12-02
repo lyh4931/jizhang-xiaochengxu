@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/stats/stats",
+    "pages/bills/bills",
+    "pages/settings/settings",
+    "pages/record/record",
+    "pages/family/family",
+    "pages/categories/categories",
+    "pages/data/data"
+  ],
+  "window": {
+    "navigationBarTitleText": "钱途何在",
+    "navigationBarBackgroundColor": "#FFC933",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F6F8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A9099",
+    "selectedColor": "#E8663D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "流水",
+        "iconPath": "assets/tab/list.png",
+        "selectedIconPath": "assets/tab/list-on.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "汇总",
+        "iconPath": "assets/tab/stats.png",
+        "selectedIconPath": "assets/tab/stats-on.png"
+      },
+      {
+        "pagePath": "pages/bills/bills",
+        "text": "账单",
+        "iconPath": "assets/tab/bills.png",
+        "selectedIconPath": "assets/tab/bills-on.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "assets/tab/settings.png",
+        "selectedIconPath": "assets/tab/settings-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

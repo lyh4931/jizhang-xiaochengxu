@@ -1,0 +1,14 @@
+<view class="tab-bar">
+    <view wx:for="{{items}}" wx:key="key" class="tab-item {{selected === index ? 'tab-on' : ''}}" data-index="{{index}}" bindtap="onTap">
+        <block wx:if="{{item.action}}">
+            <view class="add-circle" style="background: {{brand}};">
+                <text class="add-plus">＋</text>
+            </view>
+            <text class="add-label">{{item.text}}</text>
+        </block>
+        <block wx:else>
+            <image class="tab-icon" src="{{selected === index ? item.activeIcon : item.icon}}" mode="aspectFit"></image>
+            <text class="tab-text">{{item.text}}</text>
+        </block>
+    </view>
+</view>

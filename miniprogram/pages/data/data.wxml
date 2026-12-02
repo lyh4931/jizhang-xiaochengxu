@@ -1,0 +1,88 @@
+<view class="yjz-page">
+    <view class="page-head">
+        <text class="page-head-title">数据导入导出</text>
+        <text class="yjz-sub">{{appName}} · CSV 文件</text>
+    </view>
+
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取账本</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view class="yjz-card">
+            <text class="yjz-title">CSV 文件格式</text>
+            <text class="block-sub yjz-sub">表头（顺序固定）：</text>
+            <view class="code-block">{{headerText}}</view>
+            <text class="block-sub yjz-sub">示例：{{sampleText}}</text>
+            <text class="hint">导出固定 7 列：「一级分类」「二级分类」对应账本里的两级标签，只记一级时二级留空。日期可用 2026-10-13 或 2026/10/13，导入后统一存为 YYYY-MM-DD。金额单位为元，最多两位小数；类型只能是「收入」或「支出」；分类须属于家庭已有标签；成员须已存在于家庭中；备注可含逗号与换行，导出时会自动转义。导出文件以 UTF-8 编码并带 BOM，可直接用 Excel 打开；导入会自动识别 UTF-8 / UTF-16 / Excel 另存的 ANSI(GBK) 编码，无需手动转换。旧版 6 列（单个「分类」列）的 CSV 仍可导入，会自动按分类树拆成两级。</text>
+        </view>
+
+        <view class="yjz-card">
+            <text class="yjz-title">导出 CSV</text>
+            <picker range="{{scopeOptions}}" value="{{scopeIndex}}" bindchange="onScopeChange">
+                <view class="yjz-input picker-field">{{scopeOptions[scopeIndex]}} ▾</view>
+            </picker>
+            <text class="block-sub yjz-sub">账本共 {{recordCount}} 笔，本次将导出 {{exportCount}} 笔。</text>
+            <view class="code-block preview">{{previewText || '（暂无数据）'}}</view>
+            <button class="yjz-btn yjz-btn-primary" bindtap="onExport">导出并发送 CSV 文件</button>
+            <button class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onCopyCSV">复制 CSV 内容</button>
+            <button class="yjz-btn yjz-btn-plain gap-btn" bindtap="onTemplate">下载导入模板</button>
+            <button class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onTemplateCopy">复制导入模板</button>
+            <text class="hint">「导出并发送 CSV 文件」会把 .csv 发到微信聊天，几千笔账目也能一次发完，文件带 UTF-8 BOM，可直接用 Excel 打开。导出范围可选「全部账目」或某个有记录的月份，大账本建议按月分批。复制内容只适合少量账目（超过 500 笔会提示改用文件发送），小程序无法把文件直接存进手机文件管理器。「下载导入模板」同样发送 .csv 文件，发送未完成会自动复制模板内容，不会报错。</text>
+        </view>
+
+        <view class="yjz-card">
+            <text class="yjz-title">从 CSV 导入</text>
+            <text class="hint">从微信聊天记录中选择 .csv 文件。导入前会校验表头与字段完整性，并自动跳过与账本已有记录重复的行。用 Excel 编辑后直接保存的 ANSI(GBK) 编码文件也可以导入，系统会自动识别编码。</text>
+            <button class="yjz-btn yjz-btn-plain gap-btn" bindtap="onChooseFile">选择 CSV 文件</button>
+            <text wx:if="{{fileName}}" class="block-sub yjz-sub">已选择：{{fileName}}<text wx:if="{{encodingLabel}}"> · {{encodingLabel}}</text></text>
+        </view>
+
+        <view wx:if="{{hasReport}}" class="yjz-card">
+            <text class="yjz-title">{{importStage === 'preview' ? '导入预检结果' : '导入完成'}}</text>
+            <view class="report-grid">
+                <view class="report-cell">
+                    <text class="report-label">总行数</text>
+                    <text class="report-value">{{report.total}}</text>
+                </view>
+                <view class="report-cell">
+                    <text class="report-label">{{importStage === 'preview' ? '可导入' : '已导入'}}</text>
+                    <text class="report-value yjz-ok">{{report.added}}</text>
+                </view>
+                <view class="report-cell">
+                    <text class="report-label">重复跳过</text>
+                    <text class="report-value">{{report.duplicated}}</text>
+                </view>
+                <view class="report-cell">
+                    <text class="report-label">无效跳过</text>
+                    <text class="report-value yjz-bad">{{report.invalid}}</text>
+                </view>
+            </view>
+
+            <view wx:if="{{report.duplicates.length > 0}}" class="report-block">
+                <text class="report-head">重复记录（已跳过，最多显示 20 条）</text>
+                <view wx:for="{{report.duplicates}}" wx:key="lineNo" class="report-line">第 {{item.lineNo}} 行 · {{item.label}}</view>
+            </view>
+
+            <view wx:if="{{report.invalidRows.length > 0}}" class="report-block">
+                <text class="report-head">无效记录（已跳过，最多显示 20 条）</text>
+                <view wx:for="{{report.invalidRows}}" wx:key="lineNo" class="report-line">第 {{item.lineNo}} 行：{{item.reason}}</view>
+            </view>
+
+            <view wx:if="{{importStage === 'preview'}}" class="dialog-actions">
+                <button class="yjz-btn yjz-btn-ghost" bindtap="onCancelImport">取消</button>
+                <button class="yjz-btn yjz-btn-primary" disabled="{{importing}}" bindtap="onConfirmImport">确认导入 {{report.added}} 笔</button>
+            </view>
+            <button wx:else class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onCancelImport">完成</button>
+        </view>
+    </block>
+</view>

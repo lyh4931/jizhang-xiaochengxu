@@ -1,0 +1,249 @@
+.cal-card {
+    padding: 20rpx 16rpx 24rpx;
+}
+
+.week-row {
+    display: flex;
+    padding-bottom: 16rpx;
+}
+
+.week-cell {
+    flex: 1;
+    color: #8A9099;
+    font-size: 23rpx;
+    text-align: center;
+}
+
+.cal-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cal-cell {
+    display: flex;
+    width: 14.285%;
+    height: 96rpx;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 8rpx;
+    border-radius: 14rpx;
+}
+
+.cal-empty {
+    background: transparent;
+}
+
+.cal-today .cal-day {
+    color: #E8663D;
+    font-weight: 700;
+}
+
+.cal-selected {
+    background: #FFF1EA;
+    box-shadow: inset 0 0 0 2rpx #F3C3B0;
+}
+
+.cal-day {
+    color: #1F2329;
+    font-size: 25rpx;
+    line-height: 1.3;
+}
+
+.cal-out,
+.cal-in {
+    overflow: hidden;
+    max-width: 96%;
+    font-size: 18rpx;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 月历每日小计：支出绿、收入红，与全局收支语义色一致 */
+.cal-out {
+    color: #2E9E6B;
+}
+
+.cal-in {
+    color: #E23D34;
+}
+
+.day-head {
+    padding: 20rpx 8rpx 12rpx;
+}
+
+.bill-day-card {
+    padding: 8rpx 28rpx;
+}
+
+.bill-rec-row {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #F5F6F8;
+}
+
+.bill-rec-dot {
+    display: flex;
+    width: 68rpx;
+    height: 68rpx;
+    flex: 0 0 68rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20rpx;
+    color: #FFFFFF;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.bill-rec-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-left: 20rpx;
+    flex-direction: column;
+}
+
+.bill-rec-note {
+    overflow: hidden;
+    font-size: 28rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bill-rec-meta {
+    margin-top: 6rpx;
+    font-size: 23rpx;
+    color: #8A9099;
+}
+
+.bill-rec-amount {
+    margin-left: 16rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.bill-rec-readonly {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: #8A9099;
+}
+
+.bill-rec-icon {
+    width: 42rpx;
+    height: 42rpx;
+}
+
+/* 年度视图：顶部视图切换、年份选择与全年结余卡 */
+.hero-view-switch {
+    display: flex;
+    padding: 6rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.hero-view-item {
+    padding: 10rpx 22rpx;
+    border-radius: 999rpx;
+    color: rgba(31, 35, 41, 0.66);
+    font-size: 24rpx;
+}
+
+.hero-view-on {
+    background: #FFFFFF;
+    color: #E8663D;
+    font-weight: 600;
+}
+
+.year-summary {
+    margin-top: 24rpx;
+    padding: 28rpx 30rpx;
+    border-radius: 20rpx;
+    background: #FFC933;
+    box-shadow: 0 6rpx 18rpx rgba(180, 120, 0, 0.12);
+}
+
+.year-summary-label {
+    display: block;
+    color: rgba(31, 35, 41, 0.68);
+    font-size: 24rpx;
+}
+
+.year-summary-value {
+    display: block;
+    margin-top: 10rpx;
+    color: #1F2329;
+    font-size: 64rpx;
+    font-weight: 700;
+}
+
+.year-summary-row {
+    display: flex;
+    margin-top: 22rpx;
+}
+
+.year-summary-item {
+    flex: 1;
+    color: #1F2329;
+    font-size: 25rpx;
+}
+
+/* 全年 12 个月汇总表 */
+.year-table-card {
+    padding: 8rpx 24rpx 12rpx;
+}
+
+.year-table-head,
+.year-table-row {
+    display: flex;
+    align-items: center;
+}
+
+.year-table-head {
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #F0F1F3;
+    color: #8A9099;
+    font-size: 23rpx;
+}
+
+.year-table-row {
+    min-height: 88rpx;
+    border-bottom: 2rpx solid #F5F6F8;
+}
+
+.year-table-row:last-child {
+    border-bottom: none;
+}
+
+.year-col {
+    overflow: hidden;
+    min-width: 0;
+    flex: 1.25;
+    color: #1F2329;
+    font-size: 24rpx;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.year-col-month {
+    flex: 0.75;
+    font-weight: 600;
+    text-align: left;
+}
+
+.year-table-head .year-col {
+    color: #8A9099;
+    font-size: 23rpx;
+    font-weight: 400;
+}
+
+.year-table-tip {
+    display: block;
+    margin: 4rpx 8rpx 20rpx;
+    color: #8A9099;
+    font-size: 22rpx;
+}

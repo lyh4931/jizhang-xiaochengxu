@@ -1,0 +1,160 @@
+<view class="yjz-page">
+    <view class="page-head">
+        <text class="yjz-sub">{{slogan}}</text>
+    </view>
+
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在统计家庭账本</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '统计失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <!-- 三段时间范围：本月 / 本年 / 全部时间均可点开该范围的具体流水 -->
+        <view class="yjz-card">
+            <view class="period-list">
+                <view wx:for="{{periods}}" wx:key="key" class="period-block {{item.active ? 'period-on' : ''}}" data-range="{{item.range}}" bindtap="onPeriodTap">
+                    <view class="yjz-between">
+                        <text class="period-name">{{item.label}}</text>
+                        <text class="yjz-sub">{{item.rangeText}} · {{item.count}} 笔</text>
+                    </view>
+                    <view class="total-grid period-totals">
+                        <view class="total-cell">
+                            <text class="total-label">收入</text>
+                            <text class="period-value yjz-in">{{item.incomeText}}</text>
+                        </view>
+                        <view class="total-cell">
+                            <text class="total-label">支出</text>
+                            <text class="period-value yjz-out">{{item.expenseText}}</text>
+                        </view>
+                        <view class="total-cell">
+                            <text class="total-label">结余</text>
+                            <text class="period-value {{item.balanceNegative ? 'yjz-bad' : 'yjz-ok'}}">{{item.balanceText}}</text>
+                        </view>
+                    </view>
+                    <text class="period-more">{{item.active && flowOpen ? '正在查看流水' : '查看流水'}} ›</text>
+                </view>
+            </view>
+            <text class="period-tip">点任一时间段查看具体流水，点账目可修改或删除</text>
+        </view>
+
+        <view wx:if="{{flowOpen}}" class="yjz-card flow-card">
+            <view class="yjz-between">
+                <text class="yjz-title">{{flowTitle}}</text>
+                <text class="flow-close" bindtap="onFlowClose">收起</text>
+            </view>
+            <text class="flow-sub">共 {{flowTotal}} 笔 · 按日期倒序 · 点账目可修改或删除</text>
+            <view wx:if="{{flowRows.length === 0}}" class="flow-empty">该时间范围还没有账目</view>
+            <block wx:else>
+                <view wx:for="{{flowRows}}" wx:key="id" class="flow-row" data-id="{{item.id}}" bindtap="onFlowRecordTap">
+                    <view class="flow-dot" style="background: {{item.color}}">
+                        <image wx:if="{{item.categoryIcon}}" class="flow-icon" src="{{item.categoryIcon}}" mode="aspectFit"></image>
+                        <text wx:else>{{item.categoryShort}}</text>
+                    </view>
+                    <view class="flow-main">
+                        <text class="flow-note">{{item.displayNote}}</text>
+                        <text class="flow-meta">{{item.date}} · {{item.categoryPath}} · {{item.memberName}}</text>
+                    </view>
+                    <view class="flow-right">
+                        <text class="flow-amount {{item.isIncome ? 'yjz-in' : 'yjz-out'}}">{{item.amountText}}</text>
+                        <text class="flow-hint {{item.readOnly ? 'flow-hint-ro' : ''}}">{{item.editHint}}</text>
+                    </view>
+                </view>
+                <view wx:if="{{flowHasMore}}" class="flow-more" bindtap="onFlowMore">加载更多（已显示 {{flowShown}} / {{flowTotal}} 笔）</view>
+                <text wx:else class="flow-end">已显示全部 {{flowTotal}} 笔</text>
+            </block>
+        </view>
+
+        <view class="yjz-card">
+            <view class="yjz-between">
+                <text class="yjz-title">当前范围总览</text>
+                <text class="yjz-sub">共 {{totals.count}} 笔</text>
+            </view>
+            <view class="total-grid">
+                <view class="total-cell">
+                    <text class="total-label">收入</text>
+                    <text class="total-value yjz-in">{{totals.incomeText}}</text>
+                </view>
+                <view class="total-cell">
+                    <text class="total-label">支出</text>
+                    <text class="total-value yjz-out">{{totals.expenseText}}</text>
+                </view>
+                <view class="total-cell">
+                    <text class="total-label">结余</text>
+                    <text class="total-value {{totals.balanceNegative ? 'yjz-bad' : 'yjz-ok'}}">{{totals.balanceText}}</text>
+                </view>
+            </view>
+            <view class="yjz-divider"></view>
+            <text class="yjz-sub">统计范围：{{rangeText}}</text>
+        </view>
+
+        <view class="yjz-card">
+            <picker range="{{rangeOptions}}" value="{{rangeIndex}}" bindchange="onRangeChange">
+                <view class="yjz-input">{{rangeOptions[rangeIndex]}} ▾</view>
+            </picker>
+            <view wx:if="{{showCustom}}" class="custom-range">
+                <picker mode="date" value="{{from}}" bindchange="onFromChange">
+                    <view class="range-item">起 {{from || '选择日期'}}</view>
+                </picker>
+                <picker mode="date" value="{{to}}" bindchange="onToChange">
+                    <view class="range-item">止 {{to || '选择日期'}}</view>
+                </picker>
+            </view>
+            <view class="dim-switch">
+                <view wx:for="{{dimensionOptions}}" wx:key="*this" class="dim-item {{index === dimensionIndex ? 'dim-on' : ''}}" data-index="{{index}}" bindtap="onDimensionChange">{{item}}</view>
+            </view>
+            <view wx:if="{{dimensionIndex === 1}}" class="sub-switch">
+                <view class="sub-item {{categoryType === 'expense' ? 'sub-on' : ''}}" data-type="expense" bindtap="onCategoryTypeTap">支出分类</view>
+                <view class="sub-item {{categoryType === 'income' ? 'sub-on' : ''}}" data-type="income" bindtap="onCategoryTypeTap">收入分类</view>
+            </view>
+            <view wx:if="{{showLevelSwitch}}" class="sub-switch level-switch">
+                <view class="sub-item {{levelIndex === 0 ? 'sub-on' : ''}}" data-index="0" bindtap="onLevelTap">按一级标签</view>
+                <view class="sub-item {{levelIndex === 1 ? 'sub-on' : ''}}" data-index="1" bindtap="onLevelTap">按二级标签</view>
+            </view>
+            <view wx:if="{{dimensionIndex === 2}}" class="sub-switch">
+                <picker range="{{granularityOptions}}" value="{{granularityIndex}}" bindchange="onGranularityChange">
+                    <view class="range-item">统计粒度：{{granularityOptions[granularityIndex]}} ▾</view>
+                </picker>
+            </view>
+        </view>
+
+        <view class="yjz-section-head">
+            <text class="yjz-title">{{listTitle}}</text>
+            <text class="yjz-sub">明细列表</text>
+        </view>
+        <view wx:if="{{drillPrimary}}" class="drill-back" bindtap="onDrillBack">‹ 返回一级标签汇总</view>
+
+        <view wx:if="{{rows.length === 0}}" class="yjz-card yjz-state">
+            <text class="yjz-state-icon">○</text>
+            <text class="yjz-state-title">该范围内暂无数据</text>
+            <text class="yjz-state-desc">换一个时间范围或维度试试</text>
+        </view>
+
+        <view wx:for="{{rows}}" wx:key="key" class="yjz-card stat-row {{item.drillable ? 'stat-row-tap' : ''}}" data-name="{{item.drillable ? item.name : ''}}" bindtap="onStatRowTap">
+            <view class="yjz-between">
+                <view class="yjz-row">
+                    <view wx:if="{{item.icon}}" class="stat-icon-box" style="background: {{item.color}}">
+                        <image class="stat-icon" src="{{item.icon}}" mode="aspectFit"></image>
+                    </view>
+                    <view wx:else class="stat-dot" style="background: {{item.color}}"></view>
+                    <text class="stat-name">{{item.name}}</text>
+                </view>
+                <text class="yjz-sub">{{item.right}}</text>
+            </view>
+            <view class="yjz-between stat-line">
+                <text class="stat-primary">{{item.primary}}</text>
+                <text class="yjz-sub">{{item.secondary}}</text>
+            </view>
+            <view class="yjz-bar-track">
+                <view class="yjz-bar-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+            </view>
+        </view>
+    </block>
+</view>

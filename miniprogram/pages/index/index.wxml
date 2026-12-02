@@ -1,0 +1,101 @@
+<view class="yjz-page">
+    <view class="yjz-hero">
+        <view class="yjz-between">
+            <view>
+                <text class="yjz-hero-name">{{appName}}</text>
+                <text class="yjz-hero-sub">{{slogan}}</text>
+            </view>
+        </view>
+        <view class="hero-month">
+            <text class="month-arrow" bindtap="onPrevMonth">‹</text>
+            <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+                <text class="month-label">{{monthText}} ▾</text>
+            </picker>
+            <text class="month-arrow" bindtap="onNextMonth">›</text>
+        </view>
+        <view class="hero-totals">
+            <view class="hero-cell">
+                <text class="hero-label">收入</text>
+                <text class="hero-value">{{overview.incomeText}}</text>
+            </view>
+            <view class="hero-cell">
+                <text class="hero-label">支出</text>
+                <text class="hero-value">{{overview.expenseText}}</text>
+            </view>
+            <view class="hero-cell">
+                <text class="hero-label">结余</text>
+                <text class="hero-value">{{overview.balanceText}}</text>
+            </view>
+        </view>
+        <text class="yjz-hero-meta">当前记录成员：{{currentMemberName || '加载中'}} · 本期 {{listCount}} 笔</text>
+    </view>
+
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取家庭账本</text>
+        <text class="yjz-state-desc">合并展示所有成员的账目</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '账本加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button wx:if="{{needSignIn}}" class="yjz-btn yjz-btn-primary" bindtap="onSignIn">微信一键登录</button>
+        <button class="yjz-btn {{needSignIn ? 'yjz-btn-plain' : 'yjz-btn-primary'}}" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view class="yjz-card search-card">
+            <view class="search-row">
+                <input class="search-input" value="{{keyword}}" placeholder="搜索备注 / 分类 / 成员" bindinput="onSearchInput"></input>
+                <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">清除</text>
+            </view>
+            <view wx:if="{{quickCategories.length > 0}}" class="quick-row">
+                <text class="yjz-sub quick-label">常用分类</text>
+                <view wx:for="{{quickCategories}}" wx:key="name" class="quick-chip" data-name="{{item.name}}" bindtap="onQuickCategoryTap">
+                    <view class="quick-dot" style="background: {{item.color}};"></view>
+                    <text>{{item.name}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="yjz-card filter-card">
+            <view class="filter-row">
+                <picker class="filter-picker" range="{{memberNames}}" value="{{memberIndex}}" bindchange="onMemberChange">
+                    <view class="filter-chip">{{memberText}} ▾</view>
+                </picker>
+                <picker class="filter-picker" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+                    <view class="filter-chip">{{typeText}} ▾</view>
+                </picker>
+            </view>
+        </view>
+
+        <view wx:if="{{groups.length === 0}}" class="yjz-card yjz-state">
+            <text class="yjz-state-icon">○</text>
+            <text class="yjz-state-title">{{keyword ? '没有匹配的账目' : '本期还没有账目'}}</text>
+            <text class="yjz-state-desc">{{keyword ? '换个关键词，或清除搜索条件' : '点底部中间的「记一笔」记录第一笔收支'}}</text>
+        </view>
+
+        <view wx:for="{{groups}}" wx:key="date" class="day-group">
+            <view class="day-head yjz-between">
+                <text class="day-date">{{item.dateText}}</text>
+                <text class="yjz-sub">收 {{item.dayIncomeText}} · 支 {{item.dayExpenseText}}</text>
+            </view>
+            <view class="yjz-card day-card">
+                <view wx:for="{{item.items}}" wx:for-item="rec" wx:key="id" class="rec-row" data-id="{{rec.id}}" bindtap="onRecordTap">
+                    <view class="rec-dot" style="background: {{rec.color}}">
+                        <image wx:if="{{rec.categoryIcon}}" class="rec-icon" src="{{rec.categoryIcon}}" mode="aspectFit"></image>
+                        <text wx:else>{{rec.categoryShort}}</text>
+                    </view>
+                    <view class="rec-main">
+                        <text class="rec-note">{{rec.note}}</text>
+                        <text class="rec-meta">{{rec.categoryPath}} · {{rec.memberName}}</text>
+                        <text wx:if="{{rec.readOnly}}" class="rec-readonly">仅查看</text>
+                    </view>
+                    <text class="rec-amount {{rec.isIncome ? 'yjz-in' : 'yjz-out'}}">{{rec.amountText}}</text>
+                </view>
+            </view>
+        </view>
+    </block>
+</view>

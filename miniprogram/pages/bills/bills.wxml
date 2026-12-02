@@ -1,0 +1,132 @@
+<view class="yjz-page">
+    <view class="yjz-hero">
+        <view class="yjz-between">
+            <view>
+                <text class="yjz-hero-name">{{appName}}</text>
+                <text class="yjz-hero-sub">账单 · {{heroSubText}}</text>
+            </view>
+            <view class="hero-view-switch">
+                <view wx:for="{{viewOptions}}" wx:key="key" class="hero-view-item {{viewMode === item.key ? 'hero-view-on' : ''}}" data-mode="{{item.key}}" bindtap="onViewModeTap">{{item.label}}</view>
+            </view>
+        </view>
+
+        <block wx:if="{{viewMode === 'year'}}">
+            <view class="hero-month">
+                <text class="month-arrow" bindtap="onPrevYear">‹</text>
+                <picker range="{{yearOptions}}" value="{{yearIndex}}" bindchange="onYearChange">
+                    <text class="month-label">{{yearText}} ▾</text>
+                </picker>
+                <text class="month-arrow" bindtap="onNextYear">›</text>
+            </view>
+            <view class="year-summary">
+                <text class="year-summary-label">结余 · 共 {{yearTotals.count}} 笔</text>
+                <text class="year-summary-value">{{yearTotals.balanceText}}</text>
+                <view class="year-summary-row">
+                    <text class="year-summary-item">收入 {{yearTotals.incomeText}}</text>
+                    <text class="year-summary-item">支出 {{yearTotals.expenseText}}</text>
+                </view>
+            </view>
+        </block>
+
+        <block wx:else>
+            <view class="hero-month">
+                <text class="month-arrow" bindtap="onPrevMonth">‹</text>
+                <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+                    <text class="month-label">{{monthText}} ▾</text>
+                </picker>
+                <text class="month-arrow" bindtap="onNextMonth">›</text>
+            </view>
+            <view class="hero-totals">
+                <view class="hero-cell">
+                    <text class="hero-label">收入</text>
+                    <text class="hero-value">{{totals.incomeText}}</text>
+                </view>
+                <view class="hero-cell">
+                    <text class="hero-label">支出</text>
+                    <text class="hero-value">{{totals.expenseText}}</text>
+                </view>
+                <view class="hero-cell">
+                    <text class="hero-label">结余</text>
+                    <text class="hero-value">{{totals.balanceText}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取账本</text>
+        <text class="yjz-state-desc">按年 / 按月汇总家庭所有成员的账目</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '账本加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <block wx:if="{{viewMode === 'year'}}">
+            <view class="yjz-card year-table-card">
+                <view class="year-table-head">
+                    <text class="year-col year-col-month">月份</text>
+                    <text class="year-col">月收入</text>
+                    <text class="year-col">月支出</text>
+                    <text class="year-col">月结余</text>
+                </view>
+                <view wx:for="{{yearRows}}" wx:key="key" class="year-table-row" data-month="{{item.key}}" bindtap="onYearMonthTap">
+                    <text class="year-col year-col-month">{{item.name}}</text>
+                    <text class="year-col">{{item.incomeText}}</text>
+                    <text class="year-col">{{item.expenseText}}</text>
+                    <text class="year-col {{item.balanceClass}}">{{item.balanceText}}</text>
+                </view>
+            </view>
+            <text class="year-table-tip">点某个月份可查看当月日历与每日明细</text>
+        </block>
+
+        <block wx:else>
+            <view class="yjz-card cal-card">
+                <view class="week-row">
+                    <text wx:for="{{weekLabels}}" wx:key="*this" class="week-cell">{{item}}</text>
+                </view>
+                <view class="cal-grid">
+                    <view wx:for="{{cells}}" wx:key="key" class="cal-cell {{item.selected ? 'cal-selected' : ''}} {{item.isToday ? 'cal-today' : ''}} {{item.empty ? 'cal-empty' : ''}}" data-date="{{item.date}}" bindtap="onDayTap">
+                        <block wx:if="{{!item.empty}}">
+                            <text class="cal-day">{{item.day}}</text>
+                            <text wx:if="{{item.expenseText}}" class="cal-out">{{item.expenseText}}</text>
+                            <text wx:if="{{item.incomeText}}" class="cal-in">{{item.incomeText}}</text>
+                        </block>
+                    </view>
+                </view>
+            </view>
+
+            <view class="day-head yjz-between">
+                <text class="yjz-title">{{selectedDateText}} · {{dayCount}} 笔</text>
+                <text class="yjz-sub">收 {{dayIncomeText}} · 支 {{dayExpenseText}}</text>
+            </view>
+
+            <view wx:if="{{dayRecords.length === 0}}" class="yjz-card yjz-state">
+                <text class="yjz-state-icon">○</text>
+                <text class="yjz-state-title">这天还没有账目</text>
+                <text class="yjz-state-desc">点底部中间的「记一笔」记录收支</text>
+            </view>
+
+            <view wx:else class="yjz-card bill-day-card">
+                <view wx:for="{{dayRecords}}" wx:key="id" class="bill-rec-row" data-id="{{item.id}}" bindtap="onRecordTap">
+                    <view class="bill-rec-dot" style="background: {{item.color}};">
+                        <image wx:if="{{item.categoryIcon}}" class="bill-rec-icon" src="{{item.categoryIcon}}" mode="aspectFit"></image>
+                        <text wx:else>{{item.categoryShort}}</text>
+                    </view>
+                    <view class="bill-rec-main">
+                        <text class="bill-rec-note">{{item.note}}</text>
+                        <text class="bill-rec-meta">{{item.categoryPath}} · {{item.memberName}}</text>
+                        <text wx:if="{{item.readOnly}}" class="bill-rec-readonly">仅查看</text>
+                    </view>
+                    <text class="bill-rec-amount {{item.isIncome ? 'yjz-in' : 'yjz-out'}}">{{item.amountText}}</text>
+                </view>
+            </view>
+        </block>
+    </block>
+</view>

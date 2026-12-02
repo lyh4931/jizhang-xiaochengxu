@@ -1,0 +1,140 @@
+.page-head {
+    display: flex;
+    flex-direction: column;
+    padding: 20rpx 8rpx 28rpx;
+}
+
+.page-title {
+    font-size: 46rpx;
+    font-weight: 700;
+}
+
+.account-card {
+    padding: 30rpx 28rpx;
+}
+
+.account-avatar {
+    display: flex;
+    width: 92rpx;
+    height: 92rpx;
+    flex: 0 0 92rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28rpx;
+    background: #E8663D;
+    color: #FFFFFF;
+    font-size: 40rpx;
+    font-weight: 700;
+}
+
+.account-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-left: 22rpx;
+    flex-direction: column;
+}
+
+.account-name {
+    font-size: 32rpx;
+    font-weight: 600;
+}
+
+.stat-grid {
+    display: flex;
+}
+
+.stat-cell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 23rpx;
+    color: #8A9099;
+}
+
+.stat-value {
+    margin-top: 10rpx;
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.menu-group {
+    margin-bottom: 28rpx;
+}
+
+.group-title {
+    display: block;
+    margin: 0 4rpx 14rpx;
+    font-size: 25rpx;
+    color: #8A9099;
+}
+
+.menu-card {
+    padding: 8rpx 28rpx;
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    padding: 26rpx 0;
+    border-bottom: 2rpx solid #F5F6F8;
+}
+
+.menu-icon {
+    display: flex;
+    width: 64rpx;
+    height: 64rpx;
+    flex: 0 0 64rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.menu-icon.neutral {
+    background: #F2F3F5;
+    color: #646A73;
+}
+
+.menu-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-left: 20rpx;
+    flex-direction: column;
+}
+
+.menu-title {
+    font-size: 29rpx;
+    font-weight: 500;
+}
+
+.menu-arrow {
+    margin-left: 12rpx;
+    color: #C8CDD4;
+    font-size: 40rpx;
+}
+
+.about-card {
+    padding: 28rpx;
+}
+
+.about-line {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #646A73;
+}
+
+.menu-badge {
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    background: #FFF1EA;
+    color: #E8663D;
+    font-size: 21rpx;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "yijiazhang",
+  "version": "1.0.0",
+  "description": "钱途何在 - 家庭共同记账小程序",
+  "private": true,
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

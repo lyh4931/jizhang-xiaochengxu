@@ -1,0 +1,123 @@
+<view class="yjz-page">
+    <view wx:if="{{viewState === 'loading'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">◌</text>
+        <text class="yjz-state-title">正在读取分类标签</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="yjz-card yjz-state">
+        <text class="yjz-state-icon">!</text>
+        <text class="yjz-state-title">{{needFamily ? '尚未加入账本' : '加载失败'}}</text>
+        <text class="yjz-state-desc">{{errorText}}</text>
+        <button wx:if="{{needFamily}}" class="yjz-btn yjz-btn-primary" bindtap="goFamily">创建 / 加入家庭账本</button>
+        <button class="yjz-btn yjz-btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view class="page-head">
+            <text class="page-title">分类管理</text>
+            <text class="yjz-sub">一级标签归集，二级标签细化；记账与汇总共用同一套层级</text>
+        </view>
+
+        <view class="yjz-card">
+            <view class="type-switch">
+                <view wx:for="{{typeItems}}" wx:key="key" class="type-item {{item.on ? 'type-on' : ''}}" data-key="{{item.key}}" bindtap="onTypeTap">{{item.label}}</view>
+            </view>
+            <view class="count-row">
+                <text class="yjz-sub">一级 {{primaryCount}} 个 · 二级 {{secondaryCount}} 个</text>
+                <text class="yjz-badge" bindtap="onExpandAll">展开 / 收起</text>
+            </view>
+        </view>
+
+        <view wx:for="{{tree}}" wx:for-item="primary" wx:key="key" class="yjz-card primary-card">
+            <view class="primary-head" data-key="{{primary.key}}" bindtap="onToggleExpand">
+                <view class="yjz-row">
+                    <view class="tag-dot" style="background: {{primary.color}}">
+                        <image wx:if="{{primary.icon}}" class="tag-icon" src="{{primary.icon}}" mode="aspectFit"></image>
+                        <text wx:else class="tag-glyph">{{primary.glyph}}</text>
+                    </view>
+                    <view class="primary-main">
+                        <view class="yjz-row">
+                            <text class="primary-name">{{primary.name}}</text>
+                            <text class="level-tag">{{primary.levelLabel}}</text>
+                        </view>
+                        <text class="yjz-sub">{{primary.childCount}} 个二级标签 · 直接记录 {{primary.count}} 笔</text>
+                    </view>
+                </view>
+                <text class="fold-arrow">{{primary.expanded ? '收起' : '展开'}}</text>
+            </view>
+
+            <view wx:if="{{primary.expanded}}" class="children">
+                <view wx:for="{{primary.children}}" wx:for-item="child" wx:key="key" class="child-row">
+                    <view class="child-dot" style="background: {{child.color}}"></view>
+                    <view class="child-main">
+                        <text class="child-name">{{child.name}}</text>
+                        <text class="yjz-sub">归属 {{primary.name}} · {{child.count}} 笔</text>
+                    </view>
+                    <text class="child-action" data-key="{{child.key}}" data-name="{{child.name}}" data-level="2" catchtap="openRename">改名</text>
+                    <text class="child-action action-danger" data-key="{{child.key}}" data-name="{{child.name}}" catchtap="onRemove">删除</text>
+                </view>
+                <view wx:if="{{primary.children.length === 0}}" class="empty-child">暂无二级标签</view>
+            </view>
+
+            <view class="primary-actions">
+                <text class="action-link" data-key="{{primary.key}}" catchtap="openAddSecondary">＋ 二级标签</text>
+                <text class="action-link" data-key="{{primary.key}}" data-name="{{primary.name}}" data-level="1" catchtap="openRename">重命名</text>
+                <text class="action-link action-danger" data-key="{{primary.key}}" data-name="{{primary.name}}" catchtap="onRemove">删除</text>
+            </view>
+        </view>
+
+        <view wx:if="{{tree.length === 0}}" class="yjz-card yjz-state">
+            <text class="yjz-state-icon">○</text>
+            <text class="yjz-state-title">还没有一级标签</text>
+            <text class="yjz-state-desc">点击下方按钮新增，或恢复默认分类</text>
+        </view>
+
+        <button class="yjz-btn yjz-btn-primary" bindtap="openAddPrimary">＋ 新增一级标签</button>
+        <button class="yjz-btn yjz-btn-ghost gap-btn" bindtap="onRestoreDefaults">恢复默认分类</button>
+        <text class="hint">提示：系统分类与自建分类均可重命名、删除；分类名称在同一收支类型内唯一。删除已有记录的分类时，可指定目标分类 / 分组，记录会先转移再删除，不会丢失。</text>
+    </block>
+
+    <view wx:if="{{showDialog}}" class="yjz-mask" bindtap="onDialogCancel">
+        <view class="yjz-dialog" catchtap="noop">
+            <text class="yjz-title">{{dialogTitle}}</text>
+            <view wx:if="{{showParentPicker}}" class="yjz-field dialog-field">
+                <text class="yjz-label">归属一级标签</text>
+                <picker range="{{parentNames}}" value="{{parentIndex}}" bindchange="onParentChange">
+                    <view class="yjz-input">{{parentNames[parentIndex] || '请选择一级标签'}}</view>
+                </picker>
+            </view>
+            <view class="yjz-field dialog-field">
+                <text class="yjz-label">{{dialogValueLabel}}</text>
+                <input class="yjz-input" value="{{dialogValue}}" maxlength="10" placeholder="{{dialogPlaceholder}}" bindinput="onDialogInput" />
+            </view>
+            <text wx:if="{{dialogHint}}" class="yjz-sub dialog-hint">{{dialogHint}}</text>
+            <view class="dialog-actions">
+                <button class="yjz-btn yjz-btn-ghost" bindtap="onDialogCancel">取消</button>
+                <button class="yjz-btn yjz-btn-primary" bindtap="onDialogConfirm">确定</button>
+            </view>
+        </view>
+    </view>
+
+    <view wx:if="{{showDeleteDialog}}" class="yjz-mask" bindtap="onDeleteCancel">
+        <view class="yjz-dialog" catchtap="noop">
+            <text class="yjz-title">删除分类「{{deleteName}}」</text>
+            <block wx:if="{{deleteNeedTransfer}}">
+                <text class="delete-summary">{{deleteSummary}}</text>
+                <text wx:if="{{deleteRecordCount > 0}}" class="yjz-sub delete-hint">该分类下已有记录，删除前请先把它们转移到其它分类。</text>
+                <text class="yjz-sub delete-hint">请选择目标分类 / 分组（不包含当前分类）；确认后原分类将被删除，账目不会丢失。</text>
+                <view wx:if="{{!deleteTargetEmpty}}" class="yjz-field dialog-field">
+                    <text class="yjz-label">转移到</text>
+                    <picker range="{{deleteTargets}}" range-key="label" value="{{deleteTargetIndex}}" bindchange="onDeleteTargetChange">
+                        <view class="yjz-input picker-value">{{deleteTargetLabel || '请选择分类'}}</view>
+                    </picker>
+                </view>
+                <text wx:else class="delete-warn">当前没有其他分类可以承接这些内容，请先新增一个分类再删除。</text>
+            </block>
+            <text wx:else class="yjz-sub delete-hint">该分类下没有记录，删除后不可恢复。</text>
+            <view class="dialog-actions">
+                <button class="yjz-btn yjz-btn-ghost" bindtap="onDeleteCancel">取消</button>
+                <button class="yjz-btn yjz-btn-primary {{deleteTargetEmpty ? 'btn-disabled' : ''}}" disabled="{{deleteTargetEmpty}}" bindtap="onDeleteConfirm">{{deleteConfirmText}}</button>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,421 @@
+/* 页面可滚动区：底部留出固定面板的高度，避免分类与按钮被遮挡 */
+.yjz-page.record-page {
+    padding-bottom: 720rpx;
+}
+
+.type-switch {
+    display: flex;
+    margin-bottom: 24rpx;
+    padding: 6rpx;
+    border-radius: 14rpx;
+    background: #F5F6F8;
+}
+
+.type-item {
+    flex: 1;
+    padding: 16rpx 0;
+    border-radius: 10rpx;
+    color: #8A9099;
+    font-size: 28rpx;
+    text-align: center;
+}
+
+.type-on {
+    background: #FFFFFF;
+    color: #E8663D;
+    font-weight: 600;
+    box-shadow: 0 2rpx 8rpx rgba(31, 35, 41, 0.06);
+}
+
+.primary-tabs {
+    width: 100%;
+    margin: 22rpx 0 8rpx;
+    white-space: nowrap;
+}
+
+.primary-tab {
+    display: inline-block;
+    margin-right: 14rpx;
+    padding: 12rpx 26rpx;
+    border-radius: 999rpx;
+    background: #F2F3F5;
+    color: #646A73;
+    font-size: 25rpx;
+}
+
+.primary-tab-on {
+    background: #E8663D;
+    color: #FFFFFF;
+}
+
+.cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 18rpx;
+}
+
+.cat-item {
+    display: flex;
+    width: 25%;
+    flex-direction: column;
+    align-items: center;
+    padding: 18rpx 0 14rpx;
+    border-radius: 14rpx;
+}
+
+.cat-on {
+    background: #FFF4EE;
+}
+
+.cat-dot {
+    display: flex;
+    width: 56rpx;
+    height: 56rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+}
+
+.cat-glyph {
+    color: #FFFFFF;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.cat-name {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.cat-level {
+    margin-top: 4rpx;
+    color: #E8663D;
+    font-size: 20rpx;
+}
+
+.cat-primary .cat-dot {
+    border-radius: 50%;
+}
+
+.hint {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #8A9099;
+}
+
+.gap-btn {
+    margin-top: 20rpx;
+}
+
+/* ---------------------------------------------------------------------------
+   底部固定区：金额实时结果 + 工具条 + 数字键盘
+   position: fixed 让页面滚动时整块保持不动；浮层 absolute 不撑高固定区。
+   --------------------------------------------------------------------------- */
+.dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 2rpx solid #F0F1F3;
+    background: #FFFFFF;
+    box-shadow: 0 -8rpx 24rpx rgba(31, 35, 41, 0.06);
+}
+
+.dock-panel {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 22rpx 28rpx 24rpx;
+    border-top: 2rpx solid #F0F1F3;
+    background: #FFFFFF;
+    box-shadow: 0 -8rpx 20rpx rgba(31, 35, 41, 0.05);
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18rpx;
+}
+
+.panel-title {
+    color: #1F2329;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.panel-close {
+    color: #8A9099;
+    font-size: 24rpx;
+}
+
+.quick-notes {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16rpx;
+}
+
+.note-chip {
+    margin: 0 14rpx 14rpx 0;
+    padding: 10rpx 20rpx;
+    border-radius: 999rpx;
+    background: #F2F3F5;
+    color: #646A73;
+    font-size: 24rpx;
+}
+
+.note-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 130rpx;
+    padding: 16rpx 20rpx;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    font-size: 28rpx;
+}
+
+.date-picker {
+    flex: 1;
+    margin-left: 16rpx;
+}
+
+.day-chip {
+    padding: 16rpx 20rpx;
+    border-radius: 12rpx;
+    background: #F7F8FA;
+    color: #646A73;
+    font-size: 24rpx;
+}
+
+.day-on {
+    background: #FFF1EA;
+    color: #E8663D;
+}
+
+.dock-error {
+    padding: 12rpx 28rpx;
+    background: #FFF1EE;
+    color: #D2492A;
+    font-size: 24rpx;
+}
+
+.dock-amount {
+    display: flex;
+    min-height: 108rpx;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16rpx 28rpx 12rpx;
+    border-bottom: 2rpx solid #F5F6F8;
+}
+
+.amount-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: baseline;
+}
+
+.amount-cur {
+    margin-right: 10rpx;
+    color: #E8663D;
+    font-size: 36rpx;
+    font-weight: 600;
+}
+
+.amount-value {
+    max-width: 100%;
+    overflow: hidden;
+    color: #1F2329;
+    font-size: 62rpx;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.amount-side {
+    display: flex;
+    max-width: 44%;
+    align-items: center;
+    margin-left: 16rpx;
+}
+
+.amount-expr {
+    max-width: 220rpx;
+    overflow: hidden;
+    color: #8A9099;
+    font-size: 22rpx;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.backspace {
+    display: flex;
+    width: 64rpx;
+    height: 64rpx;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-left: 14rpx;
+    border-radius: 12rpx;
+    background: #F5F6F8;
+    color: #646A73;
+    font-size: 30rpx;
+}
+
+.dock-tools {
+    display: flex;
+    align-items: center;
+    padding: 12rpx 20rpx 14rpx;
+}
+
+.tool {
+    display: flex;
+    height: 64rpx;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 999rpx;
+    background: #F5F6F8;
+    color: #8A9099;
+    font-size: 26rpx;
+}
+
+.tool-note {
+    flex: 1.2;
+    justify-content: flex-start;
+    margin-right: 12rpx;
+    padding: 0 20rpx;
+}
+
+.tool-date {
+    flex: 1;
+}
+
+.tool-on {
+    background: #FFF1EA;
+    color: #E8663D;
+}
+
+.tool-icon {
+    margin-right: 10rpx;
+    font-size: 28rpx;
+}
+
+.tool-text {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.keypad {
+    display: flex;
+    height: 400rpx;
+    border-top: 2rpx solid #F5F6F8;
+}
+
+.keypad-main {
+    display: flex;
+    width: 75%;
+    flex-wrap: wrap;
+}
+
+.keypad-side {
+    display: flex;
+    width: 25%;
+    flex-direction: column;
+}
+
+.key {
+    display: flex;
+    width: 33.333%;
+    height: 100rpx;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    border-right: 2rpx solid #F5F6F8;
+    border-bottom: 2rpx solid #F5F6F8;
+    color: #1F2329;
+    font-size: 40rpx;
+    font-weight: 500;
+}
+
+.key-op {
+    background: #F7F8FA;
+    color: #646A73;
+    font-size: 32rpx;
+}
+
+.key-fn {
+    color: #E8663D;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.keypad-side .key {
+    width: 100%;
+}
+
+.key-side-op {
+    height: 100rpx;
+    font-size: 40rpx;
+}
+
+.key-save {
+    height: auto;
+    flex: 1;
+    flex-direction: column;
+    border: none;
+    border-radius: 0;
+    background: linear-gradient(180deg, #FFB13B, #FF8F2B);
+    color: #FFFFFF;
+    font-size: 34rpx;
+    font-weight: 600;
+}
+
+.key-save text {
+    line-height: 1.35;
+}
+
+.readonly-card {
+    border-left: 6rpx solid #8A9099;
+}
+
+.readonly-hint {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #646A73;
+}
+
+.readonly-form {
+    opacity: 0.72;
+}
+
+.readonly-dock {
+    padding: 20rpx 24rpx 28rpx;
+}
+
+.readonly-dock-text {
+    display: block;
+    margin-bottom: 18rpx;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #646A73;
+}
+
+.cat-icon {
+    width: 34rpx;
+    height: 34rpx;
+}
